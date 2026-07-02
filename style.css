@@ -11,6 +11,8 @@
 
     --blue-500: hsl(233, 67%, 56%);
     --blue-700: hsl(248, 70%, 36%);
+
+    --default-margin: 4rem;
 }
 
 @font-face {
@@ -25,6 +27,113 @@
 
 body {
     background-color: var(--neutral-900);
-    font: normal 18px "DM-Sans";
+    font: normal 18px "BricolageGrotesque";
     color: white;
+    margin: 0;
+    padding: 0;
+}
+
+input {
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+}
+
+.btn {
+    border: none;
+    outline: none;
+    color: var(--neutral-0);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem;
+}
+
+.page-title {
+    margin: auto;
+    text-align: center;
+    margin: var(--default-margin) 0;
+    font-size: 3rem;
+}
+
+.search {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem var(--default-margin);
+}
+
+.search-btn {
+    background-color: var(--blue-500);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-size: 1.2rem;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--neutral-700);
+    color: var(--neutral-300);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+
+    &::before {
+        content: url(assets/images/icon-search.svg);
+        width: 16px;
+        height: 16px;
+        margin-bottom: .4rem;
+    }
+
+    & .search-input {
+        &::placeholder {
+            color: inherit;
+        }
+
+        max-width: 80%;
+        color: inherit;
+        background-color: inherit;
+        font-size: 1.2rem;
+    }
+}
+
+.unitsBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background-color: var(--neutral-700);
+    font-size: 1.15rem;
+    padding: .5rem 1rem;
+    border-radius: 5px;
+}
+
+.unitsBtn::after,
+.unitsBtn::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    margin-bottom: .2rem;
+}
+
+.unitsBtn::after {
+    content: url(/assets/images/icon-dropdown.svg);
+    margin-bottom: .5rem;
+}
+
+.unitsBtn::before {
+    content: url(/assets/images/icon-units.svg);
+}
+
+#units {
+    position: absolute;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
 }
