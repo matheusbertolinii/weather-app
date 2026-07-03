@@ -19,16 +19,35 @@
         <div class="header-name">
             <img src="./assets/images/logo.svg" alt="logo">
         </div>
-        <div class="unit">
+        <div class="units-wrapper">
             <button class="unitsBtn btn">Units</button>
             <dialog id="units">
                 <form action="">
-                    <input type="radio" name="unit" id="celsius">
-                    <label for="celsius">celsius</label>
-                    <input type="radio" name="unit" id="fahrenheit">
-                    <label for="fahrenheit">fahrenheit</label>
+                    <p class="units-label">Switch to Imperial</p>
+                    <div class="units-option">
+                        <p class="units-option--title units-label">Temperature</p>
+                        <input type="radio" name="unit-temperature" id="celsius" checked>
+                        <label for="celsius" class="units-label">Celsius (ºC)</label>
 
-                    <button id="closeModal">close</button>
+                        <input type="radio" name="unit-temperature" id="fahrenheit">
+                        <label for="fahrenheit" class="units-label">Fahrenheit (ºF)</label>
+                    </div>
+                    <div class="units-option border">
+                        <p class="units-option--title units-label">Wind Speed</p>
+                        <input type="radio" name="unit-wind" id="kmh" checked>
+                        <label for="kmh" class="units-label">km/h</label>
+
+                        <input type="radio" name="unit-wind" id="mph">
+                        <label for="mph" class="units-label">mph</label>
+                    </div>
+                    <div class="units-option">
+                        <p class="units-option--title units-label">Precipitation</p>
+                        <input type="radio" name="unit-precipitation" id="mm" checked>
+                        <label for="mm" class="units-label">Millimeters (mm)</label>
+
+                        <input type="radio" name="unit-precipitation" id="in">
+                        <label for="in" class="units-label">Inches (in)</label>
+                    </div>
                 </form>
             </dialog>
         </div>
@@ -85,14 +104,7 @@
         Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
         Coded by <a href="#">Your Name Here</a>.
     </footer>
-    <script>
-        const modal = document.getElementById("units")
-        const unitsBtn = document.querySelector(".unitsBtn")
-        const closeModal = document.getElementById("closeModal")
-
-        unitsBtn.addEventListener("click", () => modal.show())
-        closeModal.addEventListener("click", () => modal.close())
-    </script>
+    <script src="weather-app.js"></script>
 </body>
 
 </html>
