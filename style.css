@@ -15,9 +15,13 @@
     --default-margin: 4rem;
 }
 
+* {
+    box-sizing: border-box;
+}
+
 @font-face {
     font-family: 'DM-Sans';
-    src: url('./assets/fonts/DM_Sans/static/DMSans-Medium.ttf') format('truetype');
+    src: url('./assets/fonts/DM_Sans/DMSans-VariableFont_opsz\,wght.ttf') format('truetype');
 }
 
 @font-face {
@@ -58,14 +62,14 @@ p {
     margin: auto;
     text-align: center;
     margin: var(--default-margin) 0;
-    font-size: 3rem;
+    font-size: 4rem;
 }
 
 .search {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    margin: 2rem var(--default-margin);
+    margin: 2rem 1rem;
 }
 
 .search-btn {
@@ -103,7 +107,7 @@ p {
     }
 }
 
-.unitsBtn {
+.dropdownBtn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -115,20 +119,20 @@ p {
     cursor: pointer;
 }
 
-.unitsBtn::after,
-.unitsBtn::before {
+.dropdownBtn::after,
+.dropdownBtn::before {
     content: "";
     width: 16px;
     height: 16px;
     margin-bottom: .2rem;
 }
 
-.unitsBtn::after {
+.dropdownBtn::after {
     content: url(/assets/images/icon-dropdown.svg);
     margin-bottom: .5rem;
 }
 
-.unitsBtn::before {
+.dropdownBtn::before {
     content: url(/assets/images/icon-units.svg);
 }
 
@@ -178,7 +182,7 @@ p {
     padding: 1rem 0;
 }
 
-.units-option {
+.dropdownOption {
     display: flex;
     flex-direction: column;
     gap: .5rem;
@@ -197,7 +201,7 @@ p {
     cursor: pointer;
 }
 
-.units-option input {
+.dropdownOption input {
     display: none;
 
     &+label {
@@ -206,15 +210,225 @@ p {
     }
 }
 
-.units-option input:checked+label {
+.dropdownOption input:checked+label {
     min-width: 12rem;
     position: relative;
     background-color: var(--neutral-600);
 }
 
-.units-option input:checked+label::after {
+.dropdownOption input:checked+label::after {
     content: url(assets/images/icon-checkmark.svg);
     position: absolute;
     right: 0;
     margin-right: .5rem;
+}
+
+.weather-today {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 286px repeat(2, 100px);
+    margin: 0 1rem 3rem;
+}
+
+.weather-temperature {
+    place-self: center;
+    height: 300px;
+    grid-column: span 2;
+    grid-row: span 1;
+    background-image: url(assets/images/bg-today-small.svg);
+    background-size: 100% 100%;
+    max-width: 343px;
+    max-height: 283px;
+    background-repeat: no-repeat;
+}
+
+.weather-day,
+.weather-city {
+    margin-top: 2rem;
+    text-align: center;
+    font-family: "DM-Sans";
+}
+
+.weather-city {
+    font-size: 2rem;
+    font-weight: 400;
+}
+
+.weather-day {
+    margin-top: .5rem;
+    font-size: 1rem;
+    color: var(--neutral-300);
+    font-weight: 300;
+}
+
+.weather-temperature--temp {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 2rem 1rem 0 0;
+
+    & h2 {
+        font-size: 4.5rem;
+        font-family: "DM-Sans";
+        margin: 0;
+        font-style: italic;
+    }
+
+    & img {
+        width: 35%;
+        height: 35%;
+    }
+}
+
+.weather-card {
+    grid-column: span 1;
+    grid-row: span 1;
+    background-color: var(--neutral-800);
+    border-radius: 10px;
+    border: 1px solid var(--neutral-700);
+    padding: 1rem;
+}
+
+.weather-subtitle {
+    color: var(--neutral-300);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.weather-data {
+    margin-top: .5rem;
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-family: "DM-Sans";
+}
+
+.daily-forecast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 2rem 1rem;
+    gap: 1rem;
+}
+
+h3 {
+    margin: 0 0 1rem 1rem;
+    font-family: "DM-Sans";
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.daily-card {
+    background-color: var(--neutral-800);
+    border-radius: 10px;
+    border: 1px solid var(--neutral-700);
+    text-align: center;
+    padding: 1rem 0;
+
+    & img {
+        width: 80%;
+    }
+
+    & div {
+        display: flex;
+        justify-content: space-around;
+    }
+}
+
+.hourly-forecast {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    gap: 15px;
+    background-color: var(--neutral-800);
+    margin: 0 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+
+    & h3 {
+        margin: 0;
+        display: inline-block;
+        font-size: 1.2rem;
+    }
+}
+
+.hourly-card {
+    display: flex;
+    align-items: center;
+    background-color: var(--neutral-700);
+    font-family: "DM-Sans";
+    border-radius: 5px;
+    padding: .5rem 1rem;
+    border: 1px solid var(--neutral-600);
+
+    & img {
+        width: 15%;
+    }
+}
+
+.hourly-content {
+    display: flex;
+    align-items: center;
+}
+
+.hourly-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.day-select {
+    background-color: var(--neutral-600);
+    color: var(--neutral-0);
+    padding: .5rem 1rem;
+    font-family: "DM-Sans";
+    border: none;
+    border-radius: 5px;
+    appearance: base-select;
+    min-width: max-content;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+option {
+    padding: 10px;
+    min-width: 200px;
+    transition: 0.4s;
+}
+
+option:checked {
+    background-color: var(--neutral-700);
+    border-radius: 10px;
+}
+
+.day-select option:hover {
+    background-color: var(--neutral-700);
+    border-radius: 8px;
+}
+
+.day-select::picker-icon {
+    content: url(assets/images/icon-dropdown.svg);
+    transition: 0.4s rotate;
+
+}
+
+.day-select:open::picker-icon {
+    rotate: 180deg;
+}
+
+option::checkmark {
+    content: none;
+}
+
+::picker(select) {
+    display: flex;
+    flex-direction: column;
+
+    margin-top: .5rem;
+    gap: 5px;
+    appearance: base-select;
+    border-radius: 8px;
+    padding: .5rem;
+    color: var(--neutral-0);
+    background-color: var(--neutral-800);
+    border: 1px solid var(--neutral-600);
 }
