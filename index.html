@@ -1,66 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Weather app</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/logo.svg">
+    <link rel="stylesheet" href="style.css">
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+    <title>Weather app</title>
+
 </head>
+
 <body>
 
-  Units
+    <header class="header">
+        <div class="header-name">
+            <img src="./assets/images/logo.svg" alt="logo">
+        </div>
+        <div class="units-wrapper">
+            <button class="dropdownBtn btn" id="unitsBtn">Units</button>
+            <dialog id="units">
+                <form action="">
+                    <p class="units-label">Switch to Imperial</p>
+                    <div class="dropdownOption">
+                        <p class="units-option--title units-label">Temperature</p>
+                        <input type="radio" name="unit-temperature" id="celsius" checked>
+                        <label for="celsius" class="units-label">Celsius (ºC)</label>
 
-  Switch to Imperial/Metric
+                        <input type="radio" name="unit-temperature" id="fahrenheit">
+                        <label for="fahrenheit" class="units-label">Fahrenheit (ºF)</label>
+                    </div>
+                    <div class="dropdownOption border">
+                        <p class="units-option--title units-label">Wind Speed</p>
+                        <input type="radio" name="unit-wind" id="kmh" checked>
+                        <label for="kmh" class="units-label">km/h</label>
 
-  Temperature
+                        <input type="radio" name="unit-wind" id="mph">
+                        <label for="mph" class="units-label">mph</label>
+                    </div>
+                    <div class="dropdownOption">
+                        <p class="units-option--title units-label">Precipitation</p>
+                        <input type="radio" name="unit-precipitation" id="mm" checked>
+                        <label for="mm" class="units-label">Millimeters (mm)</label>
 
-  Celsius (°C)
-  Fahrenheit (°F)
+                        <input type="radio" name="unit-precipitation" id="in">
+                        <label for="in" class="units-label">Inches (in)</label>
+                    </div>
+                </form>
+            </dialog>
+        </div>
+    </header>
 
-  Wind Speed
+    <h1 class="page-title">How's the sky looking today?</h1>
 
-  km/h
-  mph
+    <div class="search">
+        <div class="input-wrapper">
+            <input type="text" name="search-bar" id="search-bar" placeholder="Search for a place..."
+                class="search-input">
+        </div>
+        <button class="search-btn btn">Search</button>
+    </div>
 
-  Precipitation
+    <section class="weather-today">
+        <article class="weather-temperature">
+            <div>
+                <p class="weather-city">Berlin, Germany</p>
+                <p class="weather-day">Tuesday, Aug 5, 2025</p>
+            </div>
+            <div class="weather-temperature--temp">
+                <img src="assets/images/icon-sunny.webp" alt="weather-sunny">
+                <h2>20º</h2>
+            </div>
+        </article>
+        <div class="weather-card">
+            <p class="weather-subtitle">Feels like</p>
+            <p class="weather-data">18º</p>
+        </div>
+        <div class="weather-card">
+            <p class="weather-subtitle">Humidity</p>
+            <p class="weather-data">46%</p>
+        </div>
+        <div class="weather-card">
+            <p class="weather-subtitle">Wind</p>
+            <p class="weather-data">14 km/h</p>
+        </div>
+        <div class="weather-card">
+            <p class="weather-subtitle">Precipitation</p>
+            <p class="weather-data">0mm</p>
+        </div>
+    </section>
 
-  Millimeters (mm)
-  Inches (in)
+    <section class="daily-forecast">
+        <h3 class="daily-h3">Daily forecast</h3>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+        <article class="daily-card">
+            <p>Tue</p>
+            <img src="assets/images/icon-rain.webp" alt="">
+            <div>
+                <p>20º</p>
+                <p>14º</p>
+            </div>
+        </article>
+    </section>
 
-  How's the sky looking today?
 
-  Search for a city, e.g., New York
-  Search
+    <section class="hourly-forecast">
+        <div class="hourly-title">
+            <h3>Hourly forecast</h3>
+            <select name="days" id="days" class="day-select">
+                <option value="monday">Monday</option>
+                <option value="tuesday">Tuesday</option>
+                <option value="wednesday">Wednesday</option>
+                <option value="thursday">Thursday</option>
+                <option value="friday">Friday</option>
+                <option value="saturday">Saturday</option>
+                <option value="sunday">Sunday</option>
+            </select>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
 
-  Feels like
-  <!-- Insert temperature here -->
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
 
-  Humidity
-  <!-- Insert humidity here -->
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
 
-  Wind
-  <!-- Insert wind here -->   
-  
-  Precipitation
-  <!-- Insert precipitation here -->
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
 
-  Daily forecast
-  <!-- Insert daily forecast for the next 7 days here -->
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
 
-  Hourly forecast
-  <!-- Insert hourly forecast for the selected day here -->
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
 
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
+
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+        <div class="hourly-card">
+            <div class="hourly-content">
+                <img src="assets/images/icon-drizzle.webp" alt="">
+
+                <p>3 PM</p>
+            </div>
+            <p>20º</p>
+        </div>
+    </section>
+    <script src="weather-app.js"></script>
 </body>
+
 </html>
