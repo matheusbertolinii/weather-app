@@ -481,6 +481,8 @@ option::checkmark {
 
     .weather-temperature {
         background-image: url(assets/images/bg-today-large.svg);
+        background-size: 100%;
+
         min-width: 100%;
         min-height: 100%;
         background-position: top;
@@ -523,7 +525,6 @@ option::checkmark {
         grid-column: 7/-1;
         grid-row: 4/-1;
         margin-bottom: 0;
-        /* margin-top: 1.2rem; */
     }
 
     .weather-card {
