@@ -1,27 +1,65 @@
 const unitsModal = document.getElementById("units")
-const daysModal = document.getElementById("days")
 const unitsBtn = document.getElementById("unitsBtn")
-const openDay = document.getElementById("dayBtn")
 
-let isUnitModalShown = false
-let isDaysModalShown = false
-
+// Modal
 unitsBtn.addEventListener("click", (e) => {
     e.preventDefault()
-    if (!isUnitModalShown) {
-        unitsModal.show()
-    } else {
+    if (unitsModal.open) {
         unitsModal.close()
+    } else {
+        unitsModal.show()
     }
-    isUnitModalShown = !isUnitModalShown
+})
+document.addEventListener("click", (e) => {
+    if (
+        unitsModal.open &&
+        !unitsModal.contains(e.target) &&
+        !unitsBtn.contains(e.target)
+    ) {
+        unitsModal.close();
+    }
+});
+
+// Change Units
+function getUnitSelected(groupName) {
+    return document.querySelector(
+        `input[name="${groupName}"]:checked`
+    ).value
+}
+
+// const [temp, humi, wind, prec] = document.querySelectorAll(".weather-data")
+// wind.textContent = `18 ${getUnitSelected("unit-wind")}`
+
+// Search city
+const searchBar = document.getElementById("search-bar")
+
+async function searchCity() {
+    const city = searchBar.value
+
+    const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`)
+
+    const data = await res.json()
+
+    if (!data.results) {
+        console.log("city not yet found")
+        return
+    }
+    console.log(data.results)
+    return data.results
+}
+
+// Para o menu de cidades listadas
+searchBar.addEventListener("input", () => {
+    // for(balblaba)
+    searchCity()
 })
 
-openDay.addEventListener("click", (e) => {
-    e.preventDefault()
-    if (!isDaysModalShown) {
-        daysModal.show()
-    } else {
-        daysModal.close()
-    }
-    isDaysModalShown = !isDaysModalShown
-})
+// API
+//não sei ainda o que vai receber de parametros :[
+async function getWeather(latitude, longitude) {
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}`)
+
+    const data = await res.json()
+}
+
+
