@@ -81,6 +81,7 @@ p {
 
 .input-wrapper {
     display: flex;
+    position: relative;
     align-items: center;
     gap: 1rem;
     background-color: var(--neutral-700);
@@ -95,17 +96,44 @@ p {
         padding-left: 1.5rem;
     }
 
-    & .search-input {
-        &::placeholder {
-            color: inherit;
-        }
 
-        padding: 1rem 1.5rem 1rem 0;
-        border-radius: 10px;
-        width: 100%;
+}
+
+.search-input {
+    &::placeholder {
         color: inherit;
-        background-color: inherit;
-        font-size: 1.2rem;
+    }
+
+    padding: 1rem 1.5rem 1rem 0;
+    border-radius: 10px;
+    width: 100%;
+    color: inherit;
+    background-color: inherit;
+    font-size: 1.2rem;
+}
+
+.dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+
+    background: var(--neutral-700);
+    border-radius: 8px;
+    overflow: hidden;
+
+    display: none;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+    z-index: 100;
+}
+
+.dropdown-city {
+    padding: 1rem;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--neutral-800);
     }
 }
 

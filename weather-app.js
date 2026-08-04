@@ -41,17 +41,21 @@ async function searchCity() {
     const data = await res.json()
 
     if (!data.results) {
-        console.log("city not yet found")
+        // console.log("city not yet found")
         return
     }
-    console.log(data.results)
-    return data.results
+    // console.log(data.results)
+    let cities = data.results
+    return cities
 }
 
+
+searchCity().array.forEach(city => {
+
+});
 // Para o menu de cidades listadas
 searchBar.addEventListener("input", () => {
-    // for(balblaba)
-    searchCity()
+
 })
 
 // API
