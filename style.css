@@ -85,7 +85,6 @@ p {
     gap: 1rem;
     background-color: var(--neutral-700);
     color: var(--neutral-300);
-    padding: 1rem 1.5rem;
     border-radius: 10px;
 
     &::before {
@@ -93,6 +92,7 @@ p {
         width: 16px;
         height: 16px;
         margin-bottom: .4rem;
+        padding-left: 1.5rem;
     }
 
     & .search-input {
@@ -100,7 +100,9 @@ p {
             color: inherit;
         }
 
-        max-width: 80%;
+        padding: 1rem 1.5rem 1rem 0;
+        border-radius: 10px;
+        width: 100%;
         color: inherit;
         background-color: inherit;
         font-size: 1.2rem;
