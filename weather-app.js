@@ -27,43 +27,76 @@ function getUnitSelected(groupName) {
     ).value
 }
 
-// const [temp, humi, wind, prec] = document.querySelectorAll(".weather-data")
-// wind.textContent = `18 ${getUnitSelected("unit-wind")}`
-
 // Search city
 const searchBar = document.getElementById("search-bar")
 
-async function searchCity() {
-    const city = searchBar.value
+async function searchCity(city) {
 
     const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`)
 
     const data = await res.json()
+    // console.log(data.results)
+    return data.results || []
+}
 
-    if (!data.results) {
-        // console.log("city not yet found")
+// evento para dropdown spawnar aqui embaixo
+const dropdown = document.getElementById("dropdown")
+function renderCities(cities, number) {
+    if (cities.length < 2) {
+        dropdown.textContent = ""
+        const item = document.createElement("div")
+        item.classList.add("dropdown-city")
+        item.textContent = `City not found`
+        dropdown.append(item)
         return
     }
-    // console.log(data.results)
-    let cities = data.results
-    return cities
+    dropdown.textContent = ""
+    cities.forEach(city => {
+        const item = document.createElement("div")
+
+        item.classList.add("dropdown-city")
+        item.textContent = `${city.name}, ${city.country}`
+
+        item.dataset.lon = city.longitude
+        item.dataset.lat = city.latitude
+
+        dropdown.append(item)
+    });
 }
-
-
-searchCity().array.forEach(city => {
-
-});
-// Para o menu de cidades listadas
-searchBar.addEventListener("input", () => {
-
+searchBar.addEventListener("input", async () => {
+    const city = searchBar.value.trim()
+    const cities = await searchCity(city)
+    renderCities(cities)
 })
 
+dropdown.addEventListener("click", async (e) => {
+    const item = e.target
+    if (!item) return
+    dropdown.textContent = ""
+    let object = await getWeather(item.dataset.lat, item.dataset.lon)
+    updateData(object)
+})
+const searchBtn = document.getElementById("search-btn")
+
+
+
 // API
-//não sei ainda o que vai receber de parametros :[
 async function getWeather(latitude, longitude) {
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}`)
+    const weatherParams = new URLSearchParams({
+        latitude,
+        longitude,
+        hourly: "temperature_2m",
+        current: "temperature_2m"
+    })
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}`)
 
     const data = await res.json()
+    console.log(data)
+    return data || {}
 }
 
+const tempToday = document.querySelector(".weather-temperature--temp h2").lastChild
 
+function updateData(data) {
+    tempToday.textContent = data.current.temperature_2m
+}

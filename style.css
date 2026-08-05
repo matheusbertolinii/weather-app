@@ -122,7 +122,7 @@ p {
     border-radius: 8px;
     overflow: hidden;
 
-    display: none;
+    display: block;
 
     box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
     z-index: 100;
