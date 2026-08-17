@@ -22,30 +22,30 @@
         <div class="units-wrapper">
             <button class="dropdownBtn btn" id="unitsBtn">Units</button>
             <dialog id="units">
-                <form action="">
-                    <p class="units-label">Switch to Imperial</p>
+                <form action="" id="unit-form">
+                    <button class="btn-switch" id="btn-switch">Switch to Imperial</button>
                     <div class="dropdownOption">
                         <p class="units-option--title units-label">Temperature</p>
-                        <input type="radio" name="unit-temperature" id="celsius" checked value="C">
+                        <input type="radio" name="unit-temperature" id="celsius" checked value="C" data-system="metric">
                         <label for="celsius" class="units-label">Celsius (ºC)</label>
 
-                        <input type="radio" name="unit-temperature" id="fahrenheit" value="F">
+                        <input type="radio" name="unit-temperature" id="fahrenheit" value="F" data-system="imperial">
                         <label for="fahrenheit" class="units-label">Fahrenheit (ºF)</label>
                     </div>
                     <div class="dropdownOption border">
                         <p class="units-option--title units-label">Wind Speed</p>
-                        <input type="radio" name="unit-wind" id="kmh" value="kmh" checked>
+                        <input type="radio" name="unit-wind" id="kmh" value="kmh" checked data-system="metric">
                         <label for="kmh" class="units-label">km/h</label>
 
-                        <input type="radio" name="unit-wind" id="mph" value="mph">
+                        <input type="radio" name="unit-wind" id="mph" value="mph" data-system="imperial">
                         <label for="mph" class="units-label">mph</label>
                     </div>
                     <div class="dropdownOption">
                         <p class="units-option--title units-label">Precipitation</p>
-                        <input type="radio" name="unit-precipitation" id="mm" checked value="mm">
+                        <input type="radio" name="unit-precipitation" id="mm" checked value="mm" data-system="metric">
                         <label for="mm" class="units-label">Millimeters (mm)</label>
 
-                        <input type="radio" name="unit-precipitation" id="in" value="in">
+                        <input type="radio" name="unit-precipitation" id="in" value="in" data-system="imperial">
                         <label for="in" class="units-label">Inches (in)</label>
                     </div>
                 </form>
@@ -72,24 +72,24 @@
             </div>
             <div class="weather-temperature--temp">
                 <img src="assets/images/icon-sunny.webp" alt="weather-sunny">
-                <h2>20º</h2>
+                <h2><span>100º</span> <span class="unit-temp"></span></h2>
             </div>
         </article>
         <div class="weather-card">
             <p class="weather-subtitle">Feels like</p>
-            <p class="weather-data">18º</p>
+            <p class="weather-data"><span weather-data>18º</span> <span class="unit-temp"></span></p>
         </div>
         <div class="weather-card">
             <p class="weather-subtitle">Humidity</p>
-            <p class="weather-data">46%</p>
+            <p class="weather-data"><span weather-data>46</span></p>
         </div>
         <div class="weather-card">
             <p class="weather-subtitle">Wind</p>
-            <p class="weather-data">14 km/h</p>
+            <p class="weather-data"><span weather-data>14</span> <span class="unit-speed"></span></p>
         </div>
         <div class="weather-card">
             <p class="weather-subtitle">Precipitation</p>
-            <p class="weather-data">0mm</p>
+            <p class="weather-data"><span weather-data>0</span> <span class="unit-prec"></span></p>
         </div>
     </section>
 

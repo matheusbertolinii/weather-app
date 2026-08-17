@@ -1,3 +1,4 @@
+"use strict";
 const unitsModal = document.getElementById("units")
 const unitsBtn = document.getElementById("unitsBtn")
 
@@ -20,22 +21,13 @@ document.addEventListener("click", (e) => {
     }
 });
 
-// Change Units
-function getUnitSelected(groupName) {
-    return document.querySelector(
-        `input[name="${groupName}"]:checked`
-    ).value
-}
-
 // Search city
 const searchBar = document.getElementById("search-bar")
 
 async function searchCity(city) {
-
     const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`)
 
     const data = await res.json()
-    // console.log(data.results)
     return data.results || []
 }
 
@@ -59,44 +51,135 @@ function renderCities(cities, number) {
 
         item.dataset.lon = city.longitude
         item.dataset.lat = city.latitude
+        item.dataset.city = city.name
+        item.dataset.country = city.country
 
         dropdown.append(item)
     });
 }
+
 searchBar.addEventListener("input", async () => {
     const city = searchBar.value.trim()
     const cities = await searchCity(city)
     renderCities(cities)
 })
 
-dropdown.addEventListener("click", async (e) => {
+const cityData = {
+    name: "",
+    country: "",
+    lat: "",
+    lon: ""
+}
+
+//select place
+async function selectPlace(e) {
     const item = e.target
+    console.log(e.target)
     if (!item) return
     dropdown.textContent = ""
-    let object = await getWeather(item.dataset.lat, item.dataset.lon)
-    updateData(object)
-})
-const searchBtn = document.getElementById("search-btn")
+    searchBar.value = `${item.dataset.city}, ${item.dataset.country}`
+    let weather = await getWeather(item.dataset.lat, item.dataset.lon)
+    cityData.lat = item.dataset.lat
+    cityData.lon = item.dataset.lon
+    cityData.name = item.dataset.city
+    cityData.country = item.dataset.country
+    updateData(weather, item.dataset.city, item.dataset.country)
+}
 
-
+dropdown.addEventListener("click", (e) => selectPlace(e))
 
 // API
 async function getWeather(latitude, longitude) {
     const weatherParams = new URLSearchParams({
-        latitude,
-        longitude,
+        latitude: latitude || -27.592268,
+        longitude: longitude || -48.531403,
         hourly: "temperature_2m",
-        current: "temperature_2m"
+        current: "temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature"
     })
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}`)
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}&${unitsParam}`)
 
     const data = await res.json()
     console.log(data)
     return data || {}
 }
 
-const tempToday = document.querySelector(".weather-temperature--temp h2").lastChild
+//render data on the screen
+const tempToday = document.querySelector(".weather-temperature--temp span").firstChild
+const dayToday = document.querySelector(".weather-day")
+const weatherCity = document.querySelector(".weather-city")
 
-function updateData(data) {
-    tempToday.textContent = data.current.temperature_2m
+const [feelTemp, humi, wind, prec] = document.querySelectorAll("span[weather-data]")
+
+function updateData(weather, city, country) {
+    weatherCity.textContent = `${city}, ${country}`
+    tempToday.textContent = `${weather.current.temperature_2m} ${weather.current_units.temperature_2m}`
+    feelTemp.textContent = `${weather.current.apparent_temperature} ${weather.current_units.temperature_2m}`
+    humi.textContent = `${weather.current.relative_humidity_2m} ${weather.current_units.relative_humidity_2m}`
+    wind.textContent = `${weather.current.wind_speed_10m} ${weather.current_units.wind_speed_10m}`
+    prec.textContent = `${weather.current.precipitation} ${weather.current_units.precipitation}`
 }
+
+const unitsParam = new URLSearchParams({
+    temperature_unit: "celsius",
+    wind_speed_unit: "kmh",
+    precipitation_unit: "mm"
+});
+
+const form = document.getElementById("unit-form")
+const btnSwitch = document.getElementById("btn-switch")
+
+const unitInputImp = document.querySelectorAll("input[data-system='imperial']")
+const unitInputMet = document.querySelectorAll("input[data-system='metric']");
+
+btnSwitch.addEventListener("click", async (e) => {
+    e.preventDefault()
+    if (btnSwitch.textContent === "Switch to Imperial") {
+        btnSwitch.textContent = "Switch to Metric"
+        unitsParam.set("temperature_unit", "fahrenheit");
+        unitsParam.set("wind_speed_unit", "mph");
+        unitsParam.set("precipitation_unit", "inch");
+    } else {
+        btnSwitch.textContent = "Switch to Imperial"
+        unitsParam.set("temperature_unit", "celsius");
+        unitsParam.set("wind_speed_unit", "kmh");
+        unitsParam.set("precipitation_unit", "mm");
+    }
+    const weather = await getWeather(cityData.lat, cityData.lon)
+    updateData(weather, cityData.name, cityData.country)
+});
+
+form.addEventListener("change", async (e) => {
+    const input = e.target
+    if (!input.matches("input[data-system]")) return
+    switch (input.name) {
+        case "unit-temperature":
+            unitsParam.set("temperature_unit", unitsParam.get("temperature_unit") === "fahrenheit" ? "celsius" : "fahrenheit");
+            break;
+        case "unit-wind":
+            unitsParam.set("wind_speed_unit", unitsParam.get("wind_speed_unit") === "mph" ? "kmh" : "mph");
+            break;
+        case "unit-precipitation":
+            unitsParam.set("precipitation_unit", unitsParam.get("precipitation_unit") === "inch" ? "mm" : "inch");
+            break;
+    }
+    const weather = await getWeather(cityData.lat, cityData.lon)
+    updateData(weather, cityData.name, cityData.country)
+});
+
+//initialize temps
+(async () => {
+    const defaultWeather = await getWeather()
+    const defaultCity = ["Florianópolis", "Brazil"]
+    const date = new Date()
+    dayToday.textContent = date.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    })
+    cityData.name = defaultCity[0]
+    cityData.country = defaultCity[1]
+    updateData(defaultWeather, defaultCity[0], defaultCity[1])
+})()
+
+
