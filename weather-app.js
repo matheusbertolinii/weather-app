@@ -21,6 +21,21 @@ document.addEventListener("click", (e) => {
     }
 });
 
+//Add weather icons
+const weatherGroups = {
+    "icon-sunny": [0],
+    "icon-drizzle": [51, 53, 55],
+    "icon-fog": [45],
+    "icon-overcast": [3],
+    "icon-rain": [61, 63, 65],
+    "icon-snow": [71, 73, 75],
+    "icon-storm": [95],
+    "icon-partly-cloudy": [2]
+}
+const weatherIcons = Object.fromEntries(
+    Object.entries(weatherGroups).flatMap(([icon, codes]) => codes.map(code => [code, `assets/images/${icon}.webp`]))
+);
+
 // Search city
 const searchBar = document.getElementById("search-bar")
 
@@ -96,7 +111,7 @@ async function getWeather(latitude, longitude) {
         latitude: latitude || -27.592268,
         longitude: longitude || -48.531403,
         hourly: "temperature_2m",
-        current: "temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature"
+        current: "temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature,weather_code"
     })
     const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}&${unitsParam}`)
 
@@ -111,6 +126,7 @@ const dayToday = document.querySelector(".weather-day")
 const weatherCity = document.querySelector(".weather-city")
 
 const [feelTemp, humi, wind, prec] = document.querySelectorAll("span[weather-data]")
+const currentIcon = document.querySelector("#current-icon")
 
 function updateData(weather, city, country) {
     weatherCity.textContent = `${city}, ${country}`
@@ -119,6 +135,7 @@ function updateData(weather, city, country) {
     humi.textContent = `${weather.current.relative_humidity_2m} ${weather.current_units.relative_humidity_2m}`
     wind.textContent = `${weather.current.wind_speed_10m} ${weather.current_units.wind_speed_10m}`
     prec.textContent = `${weather.current.precipitation} ${weather.current_units.precipitation}`
+    currentIcon.src = weatherIcons[weather.current.weather_code] || "assets/icons/sunny.svg"
 }
 
 const unitsParam = new URLSearchParams({
