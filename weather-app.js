@@ -28,6 +28,7 @@ async function searchCity(city) {
     const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5`)
 
     const data = await res.json()
+    // console.log(data)
     return data.results || []
 }
 
@@ -47,11 +48,12 @@ function renderCities(cities, number) {
         const item = document.createElement("div")
 
         item.classList.add("dropdown-city")
-        item.textContent = `${city.name}, ${city.country}`
+        item.textContent = `${city.name}, ${city.admin1}, ${city.country}`
 
         item.dataset.lon = city.longitude
         item.dataset.lat = city.latitude
         item.dataset.city = city.name
+        item.dataset.admin1 = city.admin1
         item.dataset.country = city.country
 
         dropdown.append(item)
@@ -77,7 +79,7 @@ async function selectPlace(e) {
     console.log(e.target)
     if (!item) return
     dropdown.textContent = ""
-    searchBar.value = `${item.dataset.city}, ${item.dataset.country}`
+    searchBar.value = `${item.dataset.city}, ${item.dataset.admin1}, ${item.dataset.country}`
     let weather = await getWeather(item.dataset.lat, item.dataset.lon)
     cityData.lat = item.dataset.lat
     cityData.lon = item.dataset.lon

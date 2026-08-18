@@ -581,7 +581,7 @@ option::checkmark {
         color: var(--neutral-300);
         font-size: 1.2rem;
         font-weight: 500;
-        margin-top: 2rem;
+        margin-top: 1rem;
     }
 
     .weather-data {
