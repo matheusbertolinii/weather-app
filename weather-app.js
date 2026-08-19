@@ -47,7 +47,7 @@ async function searchCity(city) {
     return data.results || []
 }
 
-// evento para dropdown spawnar aqui embaixo
+//Dropdown cities
 const dropdown = document.getElementById("dropdown")
 function renderCities(cities, number) {
     if (cities.length < 2) {
@@ -111,16 +111,17 @@ async function getWeather(latitude, longitude) {
         latitude: latitude || -27.592268,
         longitude: longitude || -48.531403,
         hourly: "temperature_2m",
+        daily: "temperature_2m_max,temperature_2m_min,weather_code",
         current: "temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature,weather_code"
     })
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}&${unitsParam}`)
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}&${unitsParam}&forecast_days=8&timezone=auto`)
 
     const data = await res.json()
     console.log(data)
     return data || {}
 }
 
-//render data on the screen
+//Render data
 const tempToday = document.querySelector(".weather-temperature--temp span").firstChild
 const dayToday = document.querySelector(".weather-day")
 const weatherCity = document.querySelector(".weather-city")
@@ -135,9 +136,10 @@ function updateData(weather, city, country) {
     humi.textContent = `${weather.current.relative_humidity_2m} ${weather.current_units.relative_humidity_2m}`
     wind.textContent = `${weather.current.wind_speed_10m} ${weather.current_units.wind_speed_10m}`
     prec.textContent = `${weather.current.precipitation} ${weather.current_units.precipitation}`
-    currentIcon.src = weatherIcons[weather.current.weather_code] || "assets/icons/sunny.svg"
+    currentIcon.src = weatherIcons[weather.current.weather_code] || "assets/images/icon-sunny.webp"
 }
 
+//Change units
 const unitsParam = new URLSearchParams({
     temperature_unit: "celsius",
     wind_speed_unit: "kmh",
@@ -185,7 +187,7 @@ form.addEventListener("change", async (e) => {
     updateData(weather, cityData.name, cityData.country)
 });
 
-//initialize temps
+//initialize
 (async () => {
     const defaultWeather = await getWeather()
     const defaultCity = ["Florianópolis", "Brazil"]
