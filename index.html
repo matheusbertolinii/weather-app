@@ -22,30 +22,30 @@
         <div class="units-wrapper">
             <button class="dropdownBtn btn" id="unitsBtn">Units</button>
             <dialog id="units">
-                <form action="">
-                    <p class="units-label">Switch to Imperial</p>
+                <form action="" id="unit-form">
+                    <button class="btn-switch" id="btn-switch">Switch to Imperial</button>
                     <div class="dropdownOption">
                         <p class="units-option--title units-label">Temperature</p>
-                        <input type="radio" name="unit-temperature" id="celsius" checked>
+                        <input type="radio" name="unit-temperature" id="celsius" checked value="C" data-system="metric">
                         <label for="celsius" class="units-label">Celsius (ºC)</label>
 
-                        <input type="radio" name="unit-temperature" id="fahrenheit">
+                        <input type="radio" name="unit-temperature" id="fahrenheit" value="F" data-system="imperial">
                         <label for="fahrenheit" class="units-label">Fahrenheit (ºF)</label>
                     </div>
                     <div class="dropdownOption border">
                         <p class="units-option--title units-label">Wind Speed</p>
-                        <input type="radio" name="unit-wind" id="kmh" checked>
+                        <input type="radio" name="unit-wind" id="kmh" value="kmh" checked data-system="metric">
                         <label for="kmh" class="units-label">km/h</label>
 
-                        <input type="radio" name="unit-wind" id="mph">
+                        <input type="radio" name="unit-wind" id="mph" value="mph" data-system="imperial">
                         <label for="mph" class="units-label">mph</label>
                     </div>
                     <div class="dropdownOption">
                         <p class="units-option--title units-label">Precipitation</p>
-                        <input type="radio" name="unit-precipitation" id="mm" checked>
+                        <input type="radio" name="unit-precipitation" id="mm" checked value="mm" data-system="metric">
                         <label for="mm" class="units-label">Millimeters (mm)</label>
 
-                        <input type="radio" name="unit-precipitation" id="in">
+                        <input type="radio" name="unit-precipitation" id="in" value="in" data-system="imperial">
                         <label for="in" class="units-label">Inches (in)</label>
                     </div>
                 </form>
@@ -55,12 +55,13 @@
 
     <h1 class="page-title">How's the sky looking today?</h1>
 
-    <div class="search">
+    <div class="search" id="search">
         <div class="input-wrapper">
             <input type="text" name="search-bar" id="search-bar" placeholder="Search for a place..."
                 class="search-input">
+            <div class="dropdown" id="dropdown">
+            </div>
         </div>
-        <button class="search-btn btn">Search</button>
     </div>
 
     <section class="weather-today">
@@ -70,106 +71,47 @@
                 <p class="weather-day">Tuesday, Aug 5, 2025</p>
             </div>
             <div class="weather-temperature--temp">
-                <img src="assets/images/icon-sunny.webp" alt="weather-sunny">
-                <h2>20º</h2>
+                <img src="assets/images/icon-sunny.webp" id="current-icon">
+                <h2><span>100º</span> <span class="unit-temp"></span></h2>
             </div>
         </article>
         <div class="weather-card">
             <p class="weather-subtitle">Feels like</p>
-            <p class="weather-data">18º</p>
+            <p class="weather-data"><span weather-data>18º</span> <span class="unit-temp"></span></p>
         </div>
         <div class="weather-card">
             <p class="weather-subtitle">Humidity</p>
-            <p class="weather-data">46%</p>
+            <p class="weather-data"><span weather-data>46</span></p>
         </div>
         <div class="weather-card">
             <p class="weather-subtitle">Wind</p>
-            <p class="weather-data">14 km/h</p>
+            <p class="weather-data"><span weather-data>14</span> <span class="unit-speed"></span></p>
         </div>
         <div class="weather-card">
             <p class="weather-subtitle">Precipitation</p>
-            <p class="weather-data">0mm</p>
+            <p class="weather-data"><span weather-data>0</span> <span class="unit-prec"></span></p>
         </div>
     </section>
 
-    <section class="daily-forecast">
-        <h3 class="daily-h3">Daily forecast</h3>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-        <article class="daily-card">
-            <p>Tue</p>
-            <img src="assets/images/icon-rain.webp" alt="">
-            <div>
-                <p>20º</p>
-                <p>14º</p>
-            </div>
-        </article>
-    </section>
-
+    <section class="daily-forecast"></section>
 
     <section class="hourly-forecast">
         <div class="hourly-title">
             <h3>Hourly forecast</h3>
             <select name="days" id="days" class="day-select">
-                <option value="monday">Monday</option>
-                <option value="tuesday">Tuesday</option>
-                <option value="wednesday">Wednesday</option>
-                <option value="thursday">Thursday</option>
-                <option value="friday">Friday</option>
-                <option value="saturday">Saturday</option>
-                <option value="sunday">Sunday</option>
+                <option value="0">Monday</option>
+                <option value="1">Tuesday</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6">Sunday</option>
             </select>
         </div>
-        <div class="hourly-card">
+        <div id="divteste" class="small-gap"></div>
+        <!-- <div class="hourly-card">
             <div class="hourly-content">
                 <img src="assets/images/icon-drizzle.webp" alt="">
-
                 <p>3 PM</p>
             </div>
             <p>20º</p>
@@ -229,7 +171,7 @@
                 <p>3 PM</p>
             </div>
             <p>20º</p>
-        </div>
+        </div> -->
     </section>
     <script src="weather-app.js"></script>
 </body>
