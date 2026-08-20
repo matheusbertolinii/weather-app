@@ -110,7 +110,7 @@ async function getWeather(latitude, longitude) {
     const weatherParams = new URLSearchParams({
         latitude: latitude || -27.592268,
         longitude: longitude || -48.531403,
-        hourly: "temperature_2m",
+        hourly: "temperature_2m,weather_code",
         daily: "temperature_2m_max,temperature_2m_min,weather_code",
         current: "temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature,weather_code"
     })
@@ -138,6 +138,7 @@ function updateData(weather, city, country) {
     prec.textContent = `${weather.current.precipitation} ${weather.current_units.precipitation}`
     currentIcon.src = weatherIcons[weather.current.weather_code] || "assets/images/icon-sunny.webp"
     renderDailyForecast(weather)
+    renderHourlyForecast(weather, startIndex)
 }
 
 //Change units
@@ -178,25 +179,79 @@ function renderDailyForecast(weather) {
     for (let i = 0; i < 7; ++i) {
         const article = document.createElement("article")
         article.classList.add("daily-card")
+
         const dayP = document.createElement("p")
         dayP.textContent = new Date(weather.daily.time[i + 2]).toLocaleDateString("en-US", {
             weekday: "short"
         })
         article.appendChild(dayP)
+
         const dailyIcon = document.createElement("img")
         dailyIcon.src = weatherIcons[weather.daily.weather_code[i]] || "assets/images/icon-sunny.webp"
         article.appendChild(dailyIcon)
+
         const div = document.createElement("div")
+
         const maxP = document.createElement("p")
         maxP.textContent = `${weather.daily.temperature_2m_max[i]} ${weather.current_units.temperature_2m}`
+
         const minP = document.createElement("p")
         minP.textContent = `${weather.daily.temperature_2m_min[i]} ${weather.current_units.temperature_2m}`
+
         div.appendChild(maxP)
         div.appendChild(minP)
+
         article.appendChild(div)
         dailyForecast.appendChild(article)
     }
 }
+
+//render hourly forecast
+// const hourlyForecast = document.querySelector(".hourly-forecast")
+const divTeste = document.getElementById("divteste")
+
+const selectHourly = document.getElementById("days")
+selectHourly.options[new Date().getDay() - 1].selected = true
+
+const selectedDay = selectHourly.options[selectHourly.selectedIndex].value
+const startIndex = selectedDay * 24 + 15
+
+function renderHourlyForecast(weather, startIndex) {
+    divTeste.innerHTML = ""
+    for (let i = startIndex; i < startIndex + 9; ++i) {
+        const divCard = document.createElement("div")
+        divCard.classList.add("hourly-card")
+        const divContent = document.createElement("div")
+        divContent.classList.add("hourly-content")
+        divCard.appendChild(divContent)
+
+        const img = document.createElement("img")
+        img.src = weatherIcons[weather.hourly.weather_code[i]] || "assets/images/icon-sunny.webp"
+        divContent.appendChild(img)
+
+        const hourP = document.createElement("p")
+        hourP.textContent = new Date(weather.hourly.time[i]).toLocaleTimeString("en-US", {
+            hour: "numeric",
+            hour12: true
+        })
+        divContent.appendChild(hourP)
+
+        const tempP = document.createElement("p")
+        tempP.textContent = `${weather.hourly.temperature_2m[i]} ${weather.current_units.temperature_2m}`
+        divCard.appendChild(tempP)
+
+
+        divTeste.appendChild(divCard)
+    }
+}
+
+selectHourly.addEventListener("change", async () => {
+    const selectedDay = selectHourly.options[selectHourly.selectedIndex].value
+    const startIndex = selectedDay * 24 + 15
+    const weather = await getWeather(cityData.lat, cityData.lon)
+    renderHourlyForecast(weather, startIndex)
+})
+
 
 form.addEventListener("change", async (e) => {
     const input = e.target

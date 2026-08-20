@@ -408,9 +408,16 @@ h3 {
     }
 }
 
+.small-gap {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
 .hourly-card {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     background-color: var(--neutral-700);
     font-family: "DM-Sans";
     border-radius: 5px;
