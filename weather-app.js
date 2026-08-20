@@ -114,7 +114,7 @@ async function getWeather(latitude, longitude) {
         daily: "temperature_2m_max,temperature_2m_min,weather_code",
         current: "temperature_2m,precipitation,wind_speed_10m,relative_humidity_2m,apparent_temperature,weather_code"
     })
-    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}&${unitsParam}&forecast_days=8&timezone=auto`)
+    const res = await fetch(`https://api.open-meteo.com/v1/forecast?${weatherParams}&${unitsParam}&forecast_days=9&timezone=auto`)
 
     const data = await res.json()
     console.log(data)
@@ -137,6 +137,7 @@ function updateData(weather, city, country) {
     wind.textContent = `${weather.current.wind_speed_10m} ${weather.current_units.wind_speed_10m}`
     prec.textContent = `${weather.current.precipitation} ${weather.current_units.precipitation}`
     currentIcon.src = weatherIcons[weather.current.weather_code] || "assets/images/icon-sunny.webp"
+    renderDailyForecast(weather)
 }
 
 //Change units
@@ -168,6 +169,34 @@ btnSwitch.addEventListener("click", async (e) => {
     const weather = await getWeather(cityData.lat, cityData.lon)
     updateData(weather, cityData.name, cityData.country)
 });
+
+//render daily
+const dailyForecast = document.querySelector(".daily-forecast")
+
+function renderDailyForecast(weather) {
+    dailyForecast.innerHTML = "<h3 class='daily-h3'>7-Day Forecast</h3>"
+    for (let i = 0; i < 7; ++i) {
+        const article = document.createElement("article")
+        article.classList.add("daily-card")
+        const dayP = document.createElement("p")
+        dayP.textContent = new Date(weather.daily.time[i + 2]).toLocaleDateString("en-US", {
+            weekday: "short"
+        })
+        article.appendChild(dayP)
+        const dailyIcon = document.createElement("img")
+        dailyIcon.src = weatherIcons[weather.daily.weather_code[i]] || "assets/images/icon-sunny.webp"
+        article.appendChild(dailyIcon)
+        const div = document.createElement("div")
+        const maxP = document.createElement("p")
+        maxP.textContent = `${weather.daily.temperature_2m_max[i]} ${weather.current_units.temperature_2m}`
+        const minP = document.createElement("p")
+        minP.textContent = `${weather.daily.temperature_2m_min[i]} ${weather.current_units.temperature_2m}`
+        div.appendChild(maxP)
+        div.appendChild(minP)
+        article.appendChild(div)
+        dailyForecast.appendChild(article)
+    }
+}
 
 form.addEventListener("change", async (e) => {
     const input = e.target
